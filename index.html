@@ -23,6 +23,8 @@ body {
   height: 92vh;
   perspective: 2000px;
   cursor: pointer;
+  position: relative;
+  z-index: 10;
 }
 
 .card_inner {
@@ -91,28 +93,63 @@ body {
   transform: scale(1.08);
 }
 
-/* ✨ Sparkle Effect */
-.sparkle {
+/* CONFETTI BASE */
+.confetti {
   position: fixed;
   pointer-events: none;
-  z-index: 9999;
-  opacity: 0;
-  animation: float 6s ease-in-out infinite alternate,
-             twinkle 3s ease-in-out infinite;
-  filter: drop-shadow(0 0 12px #ffb6d9);
+  z-index: 0;
+  opacity: 0.4;
+  animation: float 6s ease-in-out infinite alternate;
 }
 
-/* Floating */
+/* FLOAT */
 @keyframes float {
-  0% { transform: translateY(0px) scale(1); }
-  100% { transform: translateY(-20px) scale(1.05); }
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-12px); }
 }
 
-/* Soft Twinkle */
-@keyframes twinkle {
-  0% { opacity: 0.3; }
-  50% { opacity: 1; }
-  100% { opacity: 0.3; }
+/* HEART SHAPE */
+.heart {
+  width: 12px;
+  height: 12px;
+  background: #ff9ecf;
+  transform: rotate(45deg);
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #ff9ecf;
+  border-radius: 50%;
+}
+.heart::before {
+  top: -6px;
+  left: 0;
+}
+.heart::after {
+  left: -6px;
+  top: 0;
+}
+
+/* SPARKLE */
+.sparkle {
+  width: 10px;
+  height: 10px;
+  background: #ffc6e5;
+  transform: rotate(45deg);
+}
+
+/* BUTTERFLY (abstract) */
+.butterfly {
+  width: 14px;
+  height: 8px;
+  background: #ffb3d9;
+  border-radius: 50%;
+  box-shadow:
+    -8px 0 0 #ffb3d9,
+     8px 0 0 #ffb3d9;
 }
 </style>
 </head>
@@ -142,9 +179,14 @@ body {
 
       <div class="inside_text">
         <p>
-          Haii mas sayang! happy valentines day! Thank you for being the best man for me, my number one supporter, my safe place, and my personal comedian all in one. Thank you for always putting in the effort, even in the smallest things. I hope we grow old together and still annoy each other with love forever. Aamiin.. 🤍✨</p>
+          Haii mas sayang! happy valentines day! Thank you for being the best man for me, my number one supporter, 
+          my safe place, and my personal comedian all in one. Thank you for always putting in the effort, even in 
+          the smallest things. I hope we grow old together and still annoy each other with love forever. Aamiin.. 🤍✨
+        </p>
         <p>
-          May you always be blessed with good health, endless happiness, and success in everything you do. I love you more than words can explain ~ always, I love you:3💖</p>
+          May you always be blessed with good health, endless happiness, and success in everything you do. 
+          I love you more than words can explain ~ always, I love you:3💖
+        </p>
       </div>
     </div>
 
@@ -154,7 +196,7 @@ body {
 <script>
 function openCard(card) {
   card.classList.toggle("open");
-  createSparkles();
+  createConfetti();
 }
 
 function playMusic(event) {
@@ -162,28 +204,20 @@ function playMusic(event) {
   document.getElementById("bgMusic").play();
 }
 
-function createSparkles() {
-  const symbols = ["✨", "💖", "🦋", "🌸"];
+function createConfetti() {
 
-  for (let i = 0; i < 35; i++) {
-    let sparkle = document.createElement("div");
-    sparkle.classList.add("sparkle");
+  const types = ["heart", "sparkle", "butterfly"];
 
-    let symbol = symbols[Math.floor(Math.random() * symbols.length)];
-    sparkle.innerHTML = symbol;
+  for (let i = 0; i < 12; i++) {
+    let piece = document.createElement("div");
+    let type = types[Math.floor(Math.random() * types.length)];
 
-    sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = Math.random() * 100 + "vh";
+    piece.classList.add("confetti", type);
 
-    if (symbol === "🦋") {
-      sparkle.style.fontSize = (Math.random() * 15 + 28) + "px";
-    } else {
-      sparkle.style.fontSize = (Math.random() * 12 + 20) + "px";
-    }
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.top = Math.random() * 100 + "vh";
 
-    sparkle.style.animationDuration = (Math.random() * 4 + 4) + "s";
-
-    document.body.appendChild(sparkle);
+    document.body.appendChild(piece);
   }
 }
 </script>
