@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentines Day 2026</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffc0cb, #ff9eb5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* CARD */
+.valentines_card {
+  width: 90vw;
+  max-width: 380px;
+  height: 92vh;
+  perspective: 2000px;
+  cursor: pointer;
+}
+
+.card_inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.valentines_card.open .card_inner {
+  transform: rotateY(180deg);
+}
+
+.front_card,
+.inside_card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.inside_card {
+  transform: rotateY(180deg);
+  justify-content: space-evenly;
+}
+
+.front_img,
+.inside_img {
+  width: 70%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.front_text,
+.inside_text {
+  font-family: cursive;
+  color: #d63384;
+  font-size: 15px;
+}
+
+.music_btn {
+  background: linear-gradient(45deg, #ff4da6, #ff80bf);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+}
+
+.star {
+  position: fixed;
+  top: -10px;
+  pointer-events: none;
+  animation: fall linear forwards;
+  z-index: 9999;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="valentines_card" onclick="openCard(this)">
+  <div class="card_inner">
+
+    <div class="front_card">
+      <h3 class="front_text">
+        Tap me 💌
+      </h3>
+    </div>
+
+    <div class="inside_card">
+      <button class="music_btn" onclick="playMusic(event)">
+        💖Hit play, babe💖
+      </button>
+
+      <audio id="bgMusic">
+        <source src="vvday.mp3" type="audio/mpeg">
+      </audio>
+
+      <div class="inside_text">
+        I love you always 💖
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openCard(card) {
+  card.classList.toggle("open");
+  createStars();
+}
+
+function playMusic(event) {
+  event.stopPropagation();
+  document.getElementById("bgMusic").play();
+}
+
+function createStars() {
+  const symbols = ["⭐","✨","🌙"];
+
+  for (let i = 0; i < 25; i++) {
+    let star = document.createElement("div");
+    star.classList.add("star");
+    star.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+    star.style.left = Math.random()*100 + "vw";
+    star.style.animationDuration = (Math.random()*3+3)+"s";
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
