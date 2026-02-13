@@ -8,7 +8,7 @@
 <style>
 body {
   margin: 0;
-  background: linear-gradient(135deg, #ffc0cb, #ff9eb5);
+  background: linear-gradient(135deg, #ffd6e8, #ffc2dd);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -45,7 +45,7 @@ body {
   backface-visibility: hidden;
   border-radius: 20px;
   background: white;
-  box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -69,33 +69,50 @@ body {
 
 .front_text,
 .inside_text {
-  font-family: cursive;
-  color: #d63384;
+  font-family: "Brush Script MT", cursive;
+  color: #e754a4;
   font-size: 15px;
 }
 
+/* BUTTON */
 .music_btn {
-  background: linear-gradient(45deg, #ff4da6, #ff80bf);
+  background: linear-gradient(45deg, #ff6fb5, #ff9ed2);
   border: none;
   color: white;
   padding: 10px 20px;
   border-radius: 30px;
   font-size: 14px;
   cursor: pointer;
-  box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+  box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+  transition: 0.3s;
 }
 
-.star {
+.music_btn:hover {
+  transform: scale(1.08);
+}
+
+/* ✨ Sparkle Effect */
+.sparkle {
   position: fixed;
-  top: -10px;
   pointer-events: none;
-  animation: fall linear forwards;
   z-index: 9999;
+  opacity: 0;
+  animation: float 6s ease-in-out infinite alternate,
+             twinkle 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px #ffb6d9);
 }
 
-@keyframes fall {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(110vh); opacity: 0; }
+/* Floating */
+@keyframes float {
+  0% { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(-20px) scale(1.05); }
+}
+
+/* Soft Twinkle */
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
 }
 </style>
 </head>
@@ -106,22 +123,28 @@ body {
   <div class="card_inner">
 
     <div class="front_card">
+      <img src="vday.jpeg" class="front_img">
       <h3 class="front_text">
-        Tap me 💌
+        Sending you a heart-shaped parcel with unlimited ‘I love you’s inside...💌
       </h3>
     </div>
 
     <div class="inside_card">
+      <img src="inside.jpeg" class="inside_img">
+
       <button class="music_btn" onclick="playMusic(event)">
         💖Hit play, babe💖
       </button>
 
-      <audio id="bgMusic">
+      <audio id="bgMusic" preload="none">
         <source src="vvday.mp3" type="audio/mpeg">
       </audio>
 
       <div class="inside_text">
-        I love you always 💖
+        <p>
+          Haii mas sayang! happy valentines day! Thank you for being the best man for me, my number one supporter, my safe place, and my personal comedian all in one. Thank you for always putting in the effort, even in the smallest things. I hope we grow old together and still annoy each other with love forever. Aamiin.. 🤍✨</p>
+        <p>
+          May you always be blessed with good health, endless happiness, and success in everything you do. I love you more than words can explain ~ always, I love you:3💖</p>
       </div>
     </div>
 
@@ -131,7 +154,7 @@ body {
 <script>
 function openCard(card) {
   card.classList.toggle("open");
-  createStars();
+  createSparkles();
 }
 
 function playMusic(event) {
@@ -139,18 +162,28 @@ function playMusic(event) {
   document.getElementById("bgMusic").play();
 }
 
-function createStars() {
-  const symbols = ["⭐","✨","🌙"];
+function createSparkles() {
+  const symbols = ["✨", "💖", "🦋", "🌸"];
 
-  for (let i = 0; i < 25; i++) {
-    let star = document.createElement("div");
-    star.classList.add("star");
-    star.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
-    star.style.left = Math.random()*100 + "vw";
-    star.style.animationDuration = (Math.random()*3+3)+"s";
-    document.body.appendChild(star);
+  for (let i = 0; i < 35; i++) {
+    let sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
 
-    setTimeout(() => star.remove(), 5000);
+    let symbol = symbols[Math.floor(Math.random() * symbols.length)];
+    sparkle.innerHTML = symbol;
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+
+    if (symbol === "🦋") {
+      sparkle.style.fontSize = (Math.random() * 15 + 28) + "px";
+    } else {
+      sparkle.style.fontSize = (Math.random() * 12 + 20) + "px";
+    }
+
+    sparkle.style.animationDuration = (Math.random() * 4 + 4) + "s";
+
+    document.body.appendChild(sparkle);
   }
 }
 </script>
